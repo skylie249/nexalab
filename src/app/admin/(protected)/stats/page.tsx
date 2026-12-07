@@ -7,7 +7,15 @@ interface DailyStatRow {
   uv: number;
 }
 
+interface MenuStatRow {
+  menu: string;
+  count: number;
+}
+
 const DAYS_TO_SHOW = 30;
+
+// 메뉴 표시 순서 고정 — classifyMenu(src/app/api/stats/track/route.ts)가 쓰는 값과 일치해야 한다.
+const MENU_ORDER = ["가이드", "진단 도구", "개발 기록", "About", "기타"];
 
 async function getDailyStats(): Promise<DailyStatRow[]> {
   const { data, error } = await supabaseAdmin
@@ -23,6 +31,19 @@ async function getDailyStats(): Promise<DailyStatRow[]> {
   return (data || []) as DailyStatRow[];
 }
 
+async function getMenuStats(): Promise<MenuStatRow[]> {
+  const { data, error } = await supabaseAdmin.from("site_menu_stats").select("menu, count");
+
+  if (error) {
+    console.error("Error fetching site menu stats:", error);
+    return [];
+  }
+
+  const rows = (data || []) as MenuStatRow[];
+  const byMenu = new Map(rows.map((row) => [row.menu, row.count]));
+  return MENU_ORDER.map((menu) => ({ menu, count: byMenu.get(menu) ?? 0 }));
+}
+
 function sumRange(rows: DailyStatRow[], days: number) {
   return rows.slice(0, days).reduce(
     (acc, row) => ({ pv: acc.pv + row.pv, uv: acc.uv + row.uv }),
@@ -34,6 +55,8 @@ export default async function AdminStatsPage() {
   const rows = await getDailyStats();
   const last7 = sumRange(rows, 7);
   const last30 = sumRange(rows, 30);
+  const menuRows = await getMenuStats();
+  const menuTotal = menuRows.reduce((sum, row) => sum + row.count, 0);
 
   return (
     <div className={styles.page}>
@@ -93,6 +116,35 @@ export default async function AdminStatsPage() {
           </table>
         </div>
       )}
+
+      <div className={styles.pageHeader}>
+        <h2 className={styles.title}>메뉴별 접근 수 (누적)</h2>
+      </div>
+      <p className={styles.note}>
+        최상위 메뉴(가이드/진단 도구/개발 기록/About/기타) 기준 누적 페이지뷰입니다. 날짜 구분
+        없이 서비스 시작 이후 전체 합계이며, 분류는 서버가 경로를 보고 결정합니다.
+      </p>
+
+      <div className={styles.tableWrap}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th>메뉴</th>
+              <th>누적 PV</th>
+              <th>비율</th>
+            </tr>
+          </thead>
+          <tbody>
+            {menuRows.map((row) => (
+              <tr key={row.menu}>
+                <td>{row.menu}</td>
+                <td>{row.count.toLocaleString("ko-KR")}</td>
+                <td>{menuTotal === 0 ? "-" : `${((row.count / menuTotal) * 100).toFixed(1)}%`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

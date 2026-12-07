@@ -57,3 +57,34 @@ REVOKE ALL ON FUNCTION increment_pv(date) FROM PUBLIC;
 REVOKE ALL ON FUNCTION increment_uv(date) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION increment_pv(date) TO service_role;
 GRANT EXECUTE ON FUNCTION increment_uv(date) TO service_role;
+
+-- ============================================================
+-- 메뉴별(최상위 메뉴 단위) 누적 접근 수 — 가이드/진단 도구/개발 기록/About/기타.
+-- 날짜 구분 없이 누적 카운트만 저장한다. 분류는 서버(src/app/api/stats/track)가
+-- pathname을 보고 결정하므로, 클라이언트가 임의의 메뉴 값을 주입할 수 없다.
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS site_menu_stats (
+  menu text PRIMARY KEY,
+  count bigint NOT NULL DEFAULT 0,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE site_menu_stats ENABLE ROW LEVEL SECURITY;
+-- site_daily_stats와 동일하게 공개 정책 없음 — service-role 클라이언트만 읽고 쓴다.
+
+CREATE OR REPLACE FUNCTION increment_menu_stat(p_menu text)
+RETURNS void
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  INSERT INTO site_menu_stats (menu, count)
+  VALUES (p_menu, 1)
+  ON CONFLICT (menu) DO UPDATE
+    SET count = site_menu_stats.count + 1,
+        updated_at = now();
+$$;
+
+REVOKE ALL ON FUNCTION increment_menu_stat(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION increment_menu_stat(text) TO service_role;

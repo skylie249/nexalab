@@ -31,7 +31,7 @@ export default function SiteStatsTracker() {
     fetch("/api/stats/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ isNewVisitorToday }),
+      body: JSON.stringify({ isNewVisitorToday, pathname }),
       keepalive: true,
     }).catch(() => {});
   }, [pathname]);
