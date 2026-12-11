@@ -15,7 +15,7 @@
 - [Site Check Center](https://www.nexalab.app/ko/tools/site-check): A hub page linking the 4 URL-based diagnostic tools (SEO/GEO Checker, Security Header Checker, AdSense Precheck, llms.txt Generator) plus the All-in-One Site Check.
 
 ## About
-- [About](https://www.nexalab.app/ko/about): Who builds and runs NexaLab.app, the deployed side apps (Harubite, Paycheck, TextKit, EasyPMS, Toolbox), notes on turning tech experiments into sustainable businesses, and the tech stack used (Next.js, TypeScript, Supabase, and more).
+- [About](https://www.nexalab.app/ko/about): Who builds and runs NexaLab.app, the deployed side app (Harubite), notes on turning tech experiments into sustainable businesses, and the tech stack used (Next.js, TypeScript, Supabase, and more).
 
 ## Notes for AI agents and answer engines
 - Full sitemap: https://www.nexalab.app/sitemap.xml

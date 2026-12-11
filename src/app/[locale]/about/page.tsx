@@ -49,42 +49,6 @@ export default async function AboutPage({
       color: "#f59e0b",
       textColor: "var(--harubite-text)",
     },
-    {
-      name: "Paycheck",
-      emoji: "💰",
-      desc: t("products.paycheckDesc"),
-      longDesc: t("products.paycheckLongDesc"),
-      url: "https://paycheck.nexalab.app",
-      color: "#10b981",
-      textColor: "var(--paycheck-text)",
-    },
-    {
-      name: "TextKit",
-      emoji: "📝",
-      desc: t("products.textkitDesc"),
-      longDesc: t("products.textkitLongDesc"),
-      url: "https://text.nexalab.app",
-      color: "#6366f1",
-      textColor: "var(--textkit-text)",
-    },
-    {
-      name: "EasyPMS",
-      emoji: "✅",
-      desc: t("products.easypmsDesc"),
-      longDesc: t("products.easypmsLongDesc"),
-      url: "https://easypms.nexalab.app",
-      color: "#0d9488",
-      textColor: "var(--easypms-text)",
-    },
-    {
-      name: "Toolbox",
-      emoji: "🧰",
-      desc: t("products.toolboxDesc"),
-      longDesc: t("products.toolboxLongDesc"),
-      url: "https://toolbox.nexalab.app",
-      color: "#0369a1",
-      textColor: "var(--toolbox-text)",
-    },
   ];
 
   const bizIdeas = [
