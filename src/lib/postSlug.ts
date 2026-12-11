@@ -16,7 +16,3 @@ export function decodeSlugParam(param: string): string {
     return param;
   }
 }
-
-export function postPath(slug: string): string {
-  return `/posts/${slug}`;
-}
