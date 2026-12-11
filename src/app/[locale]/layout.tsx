@@ -12,6 +12,7 @@ import JsonLd from "@/components/JsonLd";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import SiteStatsTracker from "@/components/SiteStatsTracker";
 import KakaoInit from "@/components/KakaoInit";
+import { ADSENSE_CLIENT } from "@/lib/adsense";
 import { SITE_URL, SITE_NAME, NOINDEX_FOLLOW, absoluteUrl, buildAlternates, buildOpenGraph, buildTwitter, isLocaleIndexable } from "@/lib/seo";
 import styles from "./layout.module.css";
 
@@ -110,11 +111,13 @@ export default async function LocaleLayout({
         {siteJsonLd(locale as Locale).map((data) => (
           <JsonLd key={data["@type"]} data={data} />
         ))}
-        <Script
+        {/* 애드센스 코드는 next/script가 아니라 일반 <script>로 넣는다. next/script는 data-nscript 속성을
+            붙이는데, 애드센스가 "AdSense head tag doesn't support data-nscript attribute"로 경고한다.
+            서버 HTML의 <head>에 그대로 들어가야 심사 크롤러도 코드를 확인할 수 있다. */}
+        <script
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7463332684235098"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
           crossOrigin="anonymous"
-          strategy="afterInteractive"
         />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
