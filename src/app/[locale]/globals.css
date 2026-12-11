@@ -100,8 +100,10 @@ button {
 /* Glassmorphism utility */
 .glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(12px);
+  /* 순서 주의: CSS 압축기가 두 선언을 같은 속성으로 보고 뒤의 것만 남긴다. 표준 속성을 뒤에 둬야
+     Chrome에서도 흐림이 적용된다(반대 순서였을 때 헤더 뒤로 본문이 비쳐 겹쳐 보였음). */
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
 }

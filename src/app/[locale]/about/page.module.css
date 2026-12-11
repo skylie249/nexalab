@@ -222,7 +222,7 @@
   grid-template-columns: 1fr;
   gap: 1.5rem;
   max-width: 480px;
-  margin: 0 auto 2rem;
+  margin: 0 auto;
   width: 100%;
 }
 
@@ -296,28 +296,8 @@
   display: inline-block;
 }
 
-.techSection {
-  padding: 2rem;
-  border-radius: 1rem;
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto;
-}
-
-.techSection h3 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 0.75rem;
-}
-
-.techSection p {
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 1.25rem;
-}
-
 .provenSection {
+  margin-top: 2rem;
   padding: 2rem;
   border-radius: 1rem;
   text-align: center;
@@ -351,6 +331,28 @@
   .gridThree {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+.coverageCard {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.coverageCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.coverageCard p {
+  flex: 1;
+}
+
+.coverageLink {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-text);
 }
 
 .audienceSection {

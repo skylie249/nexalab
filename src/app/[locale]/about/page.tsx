@@ -25,8 +25,7 @@ export async function generateMetadata({
   };
 }
 
-const stack = ["Next.js", "TypeScript", "Supabase", "Vercel", "Ollama / LLM", "spring boot", "MyBatis", "PostgreSQL", "Redis", "Docker", "Nginx"];
-const PRODUCTS_TECH_STACK = ["Next.js", "TypeScript", "Supabase", "Vercel", "Ollama / LLM"];
+const stack = ["Next.js", "TypeScript", "Supabase", "Vercel", "Ollama / LLM", "Spring Boot", "MyBatis", "PostgreSQL", "Redis", "Docker", "Nginx"];
 
 export default async function AboutPage({
   params,
@@ -37,8 +36,14 @@ export default async function AboutPage({
   setRequestLocale(locale);
   const t = await getTranslations("about");
 
-  // 2026-11-26: /ai-apps, /biz를 About으로 병합 — 두 페이지의 제품 쇼케이스·아이디어 목록을
-  // 그대로 가져와 섹션으로 추가한다(CLAUDE.md "ai-apps/biz 내용을 About으로 합친다").
+  // 2026-11-26: /ai-apps, /biz를 About으로 병합(CLAUDE.md). 2026-12-11 사이트 주제(웹사이트 운영·진단
+  // 실무 가이드)에 맞춰 문구를 정리하고, 위 기술 카드와 겹치던 서비스 기술 스택 블록은 뺐다.
+  const coverage = [
+    { key: "guides", href: "/guides", title: t("coverageGuidesTitle"), desc: t("coverageGuidesDesc") },
+    { key: "tools", href: "/tools/site-check", title: t("coverageToolsTitle"), desc: t("coverageToolsDesc") },
+    { key: "logs", href: "/history", title: t("coverageLogsTitle"), desc: t("coverageLogsDesc") },
+  ];
+
   const products = [
     {
       name: "Harubite",
@@ -86,7 +91,7 @@ export default async function AboutPage({
               name: app.name,
               description: app.longDesc,
               url: app.url,
-              applicationCategory: "BusinessApplication",
+              applicationCategory: "EducationalApplication",
             },
           })),
         }}
@@ -147,18 +152,13 @@ export default async function AboutPage({
       <section>
         <h2 className={styles.sectionTitle}>{t("coverageTitle")}</h2>
         <div className={styles.gridThree}>
-          <div className={`${styles.card} glass`}>
-            <h3>{t("coverageAiAppsTitle")}</h3>
-            <p>{t("coverageAiAppsDesc")}</p>
-          </div>
-          <div className={`${styles.card} glass`}>
-            <h3>{t("coverageBizTitle")}</h3>
-            <p>{t("coverageBizDesc")}</p>
-          </div>
-          <div className={`${styles.card} glass`}>
-            <h3>{t("coverageToolsTitle")}</h3>
-            <p>{t("coverageToolsDesc")}</p>
-          </div>
+          {coverage.map((item) => (
+            <Link key={item.key} href={item.href} className={`${styles.card} ${styles.coverageCard} glass`}>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+              <span className={styles.coverageLink}>{t("coverageLinkLabel")}</span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -190,15 +190,6 @@ export default async function AboutPage({
               </div>
             </Link>
           ))}
-        </div>
-        <div className={`${styles.techSection} glass`}>
-          <h3>{t("products.techStackTitle")}</h3>
-          <p>{t("products.techStackBody")}</p>
-          <ul className={styles.tags}>
-            {PRODUCTS_TECH_STACK.map((techItem) => (
-              <li key={techItem} className={styles.tag}>{techItem}</li>
-            ))}
-          </ul>
         </div>
       </section>
 
