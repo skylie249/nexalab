@@ -8,14 +8,12 @@
     "navDiagTools": "진단 도구",
     "navSeoGeoChecker": "SEO/GEO 체커",
     "navLlmsTxtGenerator": "llms.txt 생성기",
-    "navReportChecker": "보고서 다듬기",
     "navAdsensePrecheck": "애드센스 사전 점검",
     "navSecurityCheck": "보안 취약점 점검기",
     "navAllInOneCheck": "⭐ 올인원 진단",
     "navSiteCheckHub": "사이트 진단센터",
     "aiToolsSeoDesc": "URL 하나로 SEO+GEO+접근성 점검",
     "aiToolsLlmsDesc": "AI 크롤러용 llms.txt 자동 생성",
-    "aiToolsReportDesc": "두괄식·톤앤매너까지 AI가 진단",
     "aiToolsAdsenseDesc": "광고 심사 준비도를 미리 점검",
     "aiToolsSecurityDesc": "HTTP 헤더·쿠키 보안 설정을 무료로 점검",
     "aiToolsAllInOneDesc": "URL 하나로 4가지를 한 번에 진단",
@@ -28,7 +26,7 @@
   },
   "hero": {
     "title": "<highlight>AI</highlight>로 일 줄이는 법, 지금 무료로 확인해보세요",
-    "subtitle": "SEO·GEO·보안·애드센스 점검부터 보고서 다듬기까지 — 로그인 없이 바로 써보는 무료 AI 업무 도구 모음"
+    "subtitle": "SEO·GEO·보안·애드센스 점검까지 — 로그인 없이 바로 써보는 무료 사이트 진단 도구 모음"
   },
   "homeHeroPromo": {
     "guideEyebrow": "최신 가이드",
@@ -72,7 +70,7 @@
   "homeHub": {
     "trustBadge": "완전 무료 · 회원가입 불필요",
     "hubSectionTitle": "어떤 AI 도구를 무료로 써볼 수 있나요?",
-    "hubSectionSubtitle": "URL 하나만 입력하면 SEO·GEO·보안·애드센스 사전 점검까지 자동으로 확인할 수 있고, 보고서·기획서 문장도 붙여넣기만 하면 바로 다듬을 수 있습니다. 회원가입이나 결제 없이, 입력한 내용을 서버에 저장하지 않는 무저장 원칙 그대로 지금 바로 무료로 이용해보세요.",
+    "hubSectionSubtitle": "URL 하나만 입력하면 SEO·GEO·보안·애드센스 사전 점검까지 자동으로 확인할 수 있습니다. 회원가입이나 결제 없이, 입력한 내용을 서버에 저장하지 않는 무저장 원칙 그대로 지금 바로 무료로 이용해보세요.",
     "toolCardLinkLabel": "바로가기 →"
   },
   "history": {
@@ -126,7 +124,7 @@
     "philosophyTitle": "왜 도구를 전부 무료로 제공하나요?",
     "philosophyBody": "SEO/GEO 체커, 보안 헤더 점검기, 애드센스 사전 점검기 같은 도구는 전부 무료입니다. 솔직히 말하면, 블로그 글만으로는 확보하기 어려운 방문자를 데려오는 통로 역할도 합니다. 다만 대충 만들지는 않았습니다 — 저 스스로 실무에서 필요해서 만든 도구들이고, 입력한 내용을 서버에 저장하지 않는 무저장 원칙도 처음부터 지키고 있습니다. 광고 수익과 방문자 신뢰, 둘 다 놓치지 않으려는 균형점이라고 봐주시면 됩니다.",
     "principleTitle": "콘텐츠는 어떻게 만들어지나요?",
-    "principleBody": "블로그 글은 AI로 초안을 뽑고 사람이 검수·수정하는 방식으로 씁니다. 아이디어 정리와 자료 조사, 초안 작성에는 AI를 적극 활용하지만, 실제로 서비스에 적용해보고 결과를 확인하는 과정은 직접 거칩니다. 사이트 진단·보고서 점검 무료 도구도 마찬가지로 직접 써보면서 기능을 다듬고 있고, 새 글이나 기능 업데이트는 정해진 주기 없이 실제로 만들고 검증한 것이 생길 때 올라옵니다.",
+    "principleBody": "블로그 글은 AI로 초안을 뽑고 사람이 검수·수정하는 방식으로 씁니다. 아이디어 정리와 자료 조사, 초안 작성에는 AI를 적극 활용하지만, 실제로 서비스에 적용해보고 결과를 확인하는 과정은 직접 거칩니다. 사이트 진단 무료 도구도 마찬가지로 직접 써보면서 기능을 다듬고 있고, 새 글이나 기능 업데이트는 정해진 주기 없이 실제로 만들고 검증한 것이 생길 때 올라옵니다.",
     "productsTitle": "만든 서비스들",
     "productsSubtitle": "NexaLab은 블로그에 머무르지 않습니다. 여기서 다루는 AI 아이디어는 직접 배포하고 운영하며 실제 사용자를 만나는 서비스가 됩니다.",
     "products": {
@@ -199,7 +197,7 @@
     "section1AutoTitle": "자동으로 수집되는 정보",
     "section1AutoBody": "사이트에 접속하면 Google Analytics와 Google AdSense를 통해 접속 IP, 쿠키, 브라우저·기기 정보, 방문 페이지, 체류 시간 등의 정보가 자동으로 수집될 수 있습니다.",
     "section1ToolsTitle": "AI 도구 이용 시 입력하는 정보",
-    "section1ToolsBody": "SEO/GEO 체커, llms.txt 생성기, 보고서 다듬기 등 무료 도구에 입력하거나 업로드하는 텍스트·파일은 요청을 처리하는 동안에만 서버 메모리에서 사용되고, 응답과 동시에 즉시 폐기됩니다. 이 내용은 어떤 데이터베이스에도 저장되지 않습니다.",
+    "section1ToolsBody": "SEO/GEO 체커, llms.txt 생성기 등 무료 도구에 입력하거나 업로드하는 텍스트·파일은 요청을 처리하는 동안에만 서버 메모리에서 사용되고, 응답과 동시에 즉시 폐기됩니다. 이 내용은 어떤 데이터베이스에도 저장되지 않습니다.",
     "section1CacheTitle": "예외적으로 저장되는 최소한의 정보",
     "section1CacheItem1": "SEO/GEO 체커: 중복 분석을 줄이기 위해 점검한 URL과 점수만 최대 24시간 동안 캐시로 저장하며, 이후 자동 만료됩니다. 개인정보가 포함되지 않은 정보입니다.",
     "section1CacheItem2": "어뷰징 방지: 일부 도구는 과도한 요청을 막기 위해 접속 IP를 최대 24시간 동안 서버 메모리에만 임시로 보관하며, 별도 데이터베이스에 저장하지 않습니다.",
@@ -673,120 +671,6 @@
       {
         "label": "SEO·GEO 가이드 모두 보기",
         "href": "/guides/seo-geo"
-      }
-    ]
-  },
-  "reportChecker": {
-    "metaTitle": "보고서 다듬기 무료 진단 - NexaLab.app",
-    "metaDescription": "보고서·기획서 텍스트를 붙여넣으면 두괄식 구조·문장 명료성·톤앤매너를 무료로 진단하고 Before/After 개선 예시까지 보여드립니다.",
-    "eyebrow": "Free Tool",
-    "title": "이 보고서, <highlight>임원한테 바로</highlight> 올려도 될까?",
-    "subtitle": "보고서·기획서 텍스트를 붙여넣으면 두괄식 구조·문장 명료성·톤앤매너를 무료로 진단하고, Before/After 개선 예시까지 보여드려요.",
-    "textareaLabel": "진단할 텍스트",
-    "textareaPlaceholder": "보고서·기획서 텍스트를 붙여넣어 주세요...",
-    "textCounter": "{count} / {max}자 (최소 {min}자)",
-    "formNote": "⚠️ 회사명·수치·고유명사는 가급적 가려주세요. 입력하신 텍스트는 서버에 저장되지 않으며 분석 후 즉시 파기됩니다. 무료 진단 특성상 입력 내용이 AI 서비스 제공사의 정책에 따라 처리될 수 있어, 극도로 민감한 내용은 입력하지 않는 걸 권장해요.",
-    "submitButton": "무료로 진단하기",
-    "loadingText": "진단 중...",
-    "errorEmptyText": "진단할 텍스트를 입력해주세요.",
-    "errorGeneric": "진단 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
-    "overallScoreLabel": "종합 점수",
-    "passLabel": "통과",
-    "warnLabel": "개선 필요",
-    "failLabel": "실패",
-    "tldrLabel": "🤖 AI 한 줄 요약",
-    "structureTypeLabel": "구조 판정",
-    "restartButton": "← 다른 텍스트 점검하기",
-    "rewritePrompt": "💡 이 보고서, 이렇게 바꿔보면 어때요?",
-    "rewriteButton": "AI 전체 리라이팅 제안 보기",
-    "rewriteLoadingText": "리라이팅 생성 중...",
-    "rewriteErrorGeneric": "리라이팅 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
-    "rewriteKeyChangesTitle": "주요 변경 사항",
-    "rewriteOriginalLabel": "원문",
-    "rewriteSuggestionLabel": "AI 리라이팅 제안",
-    "rewriteDisclaimer": "참고용 제안이며 최종 검토와 책임은 작성자에게 있습니다.",
-    "beforeAfterSummary": "수정 예시 보기",
-    "beforeLabel": "Before",
-    "afterLabel": "After",
-    "kakaoShareButton": "카카오톡으로 공유하기",
-    "kakaoShareCardTitle": "보고서·기획서 다듬기 진단 결과",
-    "kakaoShareCardDescription": "종합 점수 {overallScore}점({overallGrade}) — 내 보고서, 임원한테 바로 올려도 될까요?",
-    "kakaoShareCardButton": "내 보고서도 무료로 진단하기",
-    "kakaoShareCopied": "링크가 복사됐어요",
-    "contentIntroTitle": "이런 고민 있으신가요?",
-    "contentIntroProblem": "보고서 제출 전, 놓친 부분 없는지 걱정되시나요? 두괄식으로 썼는지, 문장이 너무 길거나 만연체는 아닌지, 접속사를 남용하지는 않았는지 스스로 점검하기는 생각보다 어렵습니다. 마감 직전에는 검토할 시간조차 부족한 경우가 많습니다. 동료나 상사에게 미리 검토를 부탁하기도 애매하고, 결국 눈에 익어버린 내 글에서 문제를 스스로 찾아내기란 쉽지 않습니다.",
-    "contentIntroSolution": "보고서 다듬기는 작성한 문서를 붙여넣기만 하면 두괄식 구조, 문장 구조, 톤앤매너 등 여러 기준으로 자동 진단하고, AI가 개선된 문장까지 제안해 드립니다.",
-    "contentHowToUseTitle": "이렇게 사용하세요",
-    "contentHowToUseSteps": [
-      {
-        "title": "문서 붙여넣기",
-        "description": "점검하고 싶은 보고서나 기획서 텍스트를 붙여넣으세요."
-      },
-      {
-        "title": "자동 분석 실행",
-        "description": "규칙 기반 체크와 AI 체크를 함께 적용해 카테고리별 점수를 산출합니다."
-      },
-      {
-        "title": "항목별 피드백 확인",
-        "description": "어떤 문장이 문제인지, 어떻게 고치면 좋을지 구체적인 힌트를 확인하세요."
-      },
-      {
-        "title": "AI 리라이팅 제안 받기",
-        "description": "원한다면 AI가 전체 문서를 다시 써주는 제안까지 받아볼 수 있습니다."
-      }
-    ],
-    "contentRecommendForTitle": "이런 분들께 추천해요",
-    "contentRecommendFor": [
-      "상사에게 보고서를 제출하기 전 마지막으로 점검하고 싶은 직장인",
-      "제안서·기획서 문장을 다듬고 싶은 기획자",
-      "만연체나 수동태 습관을 고치고 싶은 분",
-      "글쓰기 피드백을 받을 사람이 마땅치 않은 1인 사업자"
-    ],
-    "contentResultGuideTitle": "결과 읽는 법",
-    "contentResultGuideBody": "두괄식·문장구조·톤앤매너 등 카테고리별로 점수와 A~F 등급이 나옵니다. 등급이 낮은 카테고리의 체크 항목부터 열어보면 어떤 문장이 왜 문제인지와 수정 힌트가 함께 나오니, 거기서부터 고치면 가장 효율적입니다.",
-    "contentCommonIssuesTitle": "자주 나오는 문제와 해결법",
-    "contentCommonIssues": [
-      {
-        "issue": "문장이 너무 길어서(만연체) 감점됐어요",
-        "fix": "접속사나 쉼표로 이어진 긴 문장을 주어-서술어 단위로 끊어 2~3개 문장으로 나눠보세요."
-      },
-      {
-        "issue": "두괄식 구조가 아니라고 나와요",
-        "fix": "문단이나 보고서 서두에 결론·핵심 요약을 먼저 쓰고, 그 뒤에 근거와 세부 설명을 붙이는 순서로 바꿔보세요."
-      },
-      {
-        "issue": "이중피동·수동태 표현이 많다고 나와요",
-        "fix": "\"~되어지다\", \"~지어지다\" 같은 이중피동은 \"~되다\"로, 가능하면 능동태(주어가 직접 하는 표현)로 바꿔보세요."
-      }
-    ],
-    "contentFaqTitle": "자주 묻는 질문",
-    "contentFaq": [
-      {
-        "question": "어떤 항목을 체크하나요?",
-        "answer": "두괄식 구조, 문장 길이, 접속사 남용, 이중피동, 문단 길이, 옛 관용구, 핵심어 반복, 소제목 구조 같은 규칙 기반 체크 8종과, 채점 기준표를 활용한 AI 체크 7종을 함께 적용해 카테고리별 점수와 수정 힌트를 보여드립니다. 규칙 체크는 즉시 적용되고, AI 체크는 Gemini API를 통해 조금 더 깊이 있는 진단을 제공합니다."
-      },
-      {
-        "question": "문서가 저장되나요?",
-        "answer": "저장되지 않습니다. 분석은 요청 처리 중에만 메모리에서 이뤄지고 응답 후 즉시 폐기됩니다."
-      },
-      {
-        "question": "몇 자까지 분석 가능한가요?",
-        "answer": "너무 긴 문서는 분석 정확도가 떨어질 수 있어, 핵심 구간을 나눠 붙여넣는 것을 권장합니다."
-      },
-      {
-        "question": "AI 리라이팅 결과를 그대로 써도 되나요?",
-        "answer": "참고용 제안입니다. 문맥과 사실관계를 직접 확인한 뒤 사용하시길 권장합니다."
-      },
-      {
-        "question": "한국어가 아닌 문서도 분석되나요?",
-        "answer": "이 도구는 한국어 텍스트 분석에 최적화되어 있어, 다른 언어는 정확도가 떨어질 수 있습니다."
-      }
-    ],
-    "contentRelatedGuidesTitle": "관련 가이드",
-    "contentRelatedGuides": [
-      {
-        "label": "애드센스·사이트 운영 가이드 모두 보기",
-        "href": "/guides/adsense-ops"
       }
     ]
   },

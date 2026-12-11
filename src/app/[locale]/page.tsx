@@ -62,12 +62,6 @@ export default async function Home({
       title: tHeader("navSiteCheckHub"),
       description: tHeader("aiToolsSiteCheckHubDesc"),
     },
-    {
-      href: "/tools/report-checker",
-      emoji: "📄",
-      title: tHeader("navReportChecker"),
-      description: tHeader("aiToolsReportDesc"),
-    },
   ];
 
   return (

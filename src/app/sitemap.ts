@@ -22,7 +22,6 @@ const LOCALES = (["ko"] as const).filter(isLocaleIndexable);
 const STATIC_PATHS = [
   "/tools/seo-geo-checker",
   "/tools/llms-txt-generator",
-  "/tools/report-checker",
   "/tools/adsense-precheck",
   "/tools/security-check",
   "/tools/site-check",

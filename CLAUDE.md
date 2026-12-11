@@ -45,7 +45,7 @@
 
 - **noindex + 사이트맵 제외 + '기타 도구' 하위 메뉴로 이동**: 견적서 생성기(`quote-generator`), 손익 계산기(`profit-calculator`), 제안서(`proposal`), 업무 유틸(`business-utility`)
   - 기능 항목 생성기(`feature-item-generator`)도 이 목록에 넣을지는 미정이다. 결정되기 전에는 건드리지 않는다.
-- **설명 보강 대상**(색인 유지): `seo-geo-checker`, `llms-txt-generator`, `report-checker`, `adsense-precheck`, `security-check`, `site-check`, `site-check/all-in-one`
+- **설명 보강 대상**(색인 유지): `seo-geo-checker`, `llms-txt-generator`, `adsense-precheck`, `security-check`, `site-check`, `site-check/all-in-one`
   - 도구 아래에 1,000~1,500자 설명을 붙인다: 무엇을 점검하는지 → 결과 읽는 법 → 자주 나오는 문제와 해결법 → FAQ → 관련 가이드 2~3편 링크.
   - 설명 텍스트도 서버 HTML에 들어 있어야 한다.
 

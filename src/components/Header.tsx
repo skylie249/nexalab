@@ -9,11 +9,8 @@ import styles from "./Header.module.css";
 // 애드센스 재신청 구조 개편(2026-11-26): 메인 메뉴를 가이드·진단 도구·개발 기록·About 4개로 고정.
 // 견적서/손익계산기/제안서/업무유틸/기능항목생성기는 2026-11-27 전부 삭제(가이드 중심 재편과
 // 무관한 유틸리티라 운영자가 정리 결정) — "기타 도구" 구분선도 함께 제거.
-// report-checker는 원래 business-utility 허브 안에 있었지만 그 허브가 삭제된 뒤에도 계속
-// 찾을 수 있도록 상단에 직접 링크로 남겨둔다.
 const DIAGNOSTIC_TOOLS = [
   { href: "/tools/site-check", titleKey: "navSiteCheckHub", descKey: "aiToolsSiteCheckHubDesc" },
-  { href: "/tools/report-checker", titleKey: "navReportChecker", descKey: "aiToolsReportDesc" },
   { href: "/tools/site-check/all-in-one", titleKey: "navAllInOneCheck", descKey: "aiToolsAllInOneDesc" },
 ] as const;
 

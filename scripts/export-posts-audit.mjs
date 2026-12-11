@@ -47,7 +47,7 @@ const rows = posts.map((p) => {
     p.title,
     cat?.name ?? "",
     (p.tags ?? []).join("|"),
-    (p.content ?? "").replace(/\s/g, "").length, // 공백 제외 글자 수 (report-checker와 같은 기준)
+    (p.content ?? "").replace(/\s/g, "").length, // 공백 제외 글자 수
     p.created_at, // posts에는 published_at 컬럼이 없어 created_at(발행 시각)을 사용
     p.views ?? 0,
     `${SITE_URL}/${locale}/posts/${p.id}`,

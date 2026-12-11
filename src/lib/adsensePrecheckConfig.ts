@@ -9,7 +9,7 @@ export const ADSENSE_CRAWLER_BOTS = [
   { id: "mediapartners", userAgent: "Mediapartners-Google", label: "Mediapartners-Google (애드센스 광고 크롤러)" },
 ] as const;
 
-// 본문 글자수(공백 제외, report-checker의 카운트 방식과 동일) 기준
+// 본문 글자수(공백 제외) 기준
 export const CONTENT_VOLUME_THRESHOLDS = { failBelow: 800, warnBelow: 1200 };
 
 export const POLICY_KEYWORDS: Record<"privacy" | "about" | "contact", string[]> = {

@@ -111,6 +111,8 @@ const nextConfig = {
       "/ko/tools/proposal",
       "/ko/tools/business-utility",
       "/ko/tools/feature-item-generator",
+      // 보고서 다듬기(report-checker)도 2026-12-11 삭제
+      "/ko/tools/report-checker",
     ].map((source) => ({ source, destination: "/ko", statusCode: 301 }));
     // 위 도구들을 만든 과정을 다룬 빌드로그 4편도 함께 삭제(2026-11-27, history_entries에서 직접 삭제,
     // 백업은 .content-backup/history-entries-deleted-2026-11-27.json) — 404 대신 홈으로 301

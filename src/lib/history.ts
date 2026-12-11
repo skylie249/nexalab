@@ -61,7 +61,6 @@ export async function getHistoryEntrySummary(slug: string, locale: string): Prom
 // 해당 빌드로그 글(history_entries)은 지우지 않았으니 /history 목록에서는 계속 볼 수 있다.
 export const TOOL_BUILD_LOGS = {
   "llms-txt-generator": "llms-txt-generator-and-dashboard-launch",
-  "report-checker": "nextjs-16-upgrade-and-cloudflare-incident",
   // SEO/GEO 체커 자체의 최초 출시 기록은 없고, 접근성 점검이 이 도구에 추가된 기록이 가장 가깝다
   "seo-geo-checker": "accessibility-checker-and-self-audit",
   "adsense-precheck": "adsense-reapplication-content-and-precheck-tool",

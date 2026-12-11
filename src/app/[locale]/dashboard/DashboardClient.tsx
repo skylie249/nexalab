@@ -64,7 +64,7 @@ export default function DashboardClient() {
   }
 
   // 견적서/손익 계산기/제안·견적/업무 지원 허브가 2026-11-27 삭제되며 "그룹" 구조 자체가
-  // 더 이상 필요 없어졌다 — 남은 진단 도구(사이트 진단센터 5종 + report-checker)만 한 그룹으로 보여준다.
+  // 더 이상 필요 없어졌다 — 남은 진단 도구(사이트 진단센터 5종)만 한 그룹으로 보여준다.
   const tools: HubToolCardData[] = [
     {
       href: "/tools/site-check/all-in-one",
@@ -78,7 +78,6 @@ export default function DashboardClient() {
     { href: "/tools/security-check", emoji: "🔒", title: tHeader("navSecurityCheck"), description: tHeader("aiToolsSecurityDesc") },
     { href: "/tools/adsense-precheck", emoji: "💰", title: tHeader("navAdsensePrecheck"), description: tHeader("aiToolsAdsenseDesc") },
     { href: "/tools/llms-txt-generator", emoji: "📄", title: tHeader("navLlmsTxtGenerator"), description: tHeader("aiToolsLlmsDesc") },
-    { href: "/tools/report-checker", emoji: "📄", title: tHeader("navReportChecker"), description: tHeader("aiToolsReportDesc") },
   ];
 
   return (

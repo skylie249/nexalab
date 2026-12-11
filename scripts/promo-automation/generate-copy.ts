@@ -6,7 +6,7 @@ import type { DetectedPost, DetectedPostsState, GeneratedCopyState, GenerateResu
 // 이 스크립트(tsx 실행)에서도 상대 경로로 그대로 재사용 가능
 import { callOpenRouter } from "../../src/lib/openrouter";
 
-// api/quote/route.ts, lib/reportCheckerGemini.ts와 동일한 모델을 재사용(프로젝트 컨벤션 통일)
+// 과거 api/quote/route.ts, lib/reportCheckerGemini.ts와 동일한 모델을 재사용(프로젝트 컨벤션 통일)
 const GEMINI_MODEL = "gemini-3.1-flash-lite";
 // 무료 티어 분당 요청 제한(RPM)에 걸리지 않도록 글 사이 최소 간격을 둔다
 const REQUEST_DELAY_MS = 5000;
