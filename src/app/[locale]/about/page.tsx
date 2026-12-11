@@ -53,6 +53,17 @@ export default async function AboutPage({
       url: "https://harubite.nexalab.app",
       color: "#f59e0b",
       textColor: "var(--harubite-text)",
+      category: "EducationalApplication",
+    },
+    {
+      name: "모모 오락실",
+      emoji: "🕹️",
+      desc: t("products.momoDesc"),
+      longDesc: t("products.momoLongDesc"),
+      url: "https://games.nexalab.app",
+      color: "#8b5cf6",
+      textColor: "var(--tool-purple-text)",
+      category: "GameApplication",
     },
   ];
 
@@ -91,7 +102,7 @@ export default async function AboutPage({
               name: app.name,
               description: app.longDesc,
               url: app.url,
-              applicationCategory: "EducationalApplication",
+              applicationCategory: app.category,
             },
           })),
         }}
