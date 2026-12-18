@@ -56,7 +56,7 @@ export default async function AboutPage({
       category: "EducationalApplication",
     },
     {
-      name: "모모 오락실",
+      name: "방과후 오락실",
       emoji: "🕹️",
       desc: t("products.momoDesc"),
       longDesc: t("products.momoLongDesc"),
