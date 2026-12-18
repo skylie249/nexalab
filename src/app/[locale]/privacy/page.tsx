@@ -55,8 +55,6 @@ export default async function PrivacyPage({
           <li>{t("section1CacheItem1")}</li>
           <li>{t("section1CacheItem2")}</li>
         </ul>
-        <h3>{t("section1AdminTitle")}</h3>
-        <p>{t("section1AdminBody")}</p>
       </section>
 
       <section className={`${styles.section} glass`}>

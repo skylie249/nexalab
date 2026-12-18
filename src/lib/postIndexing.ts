@@ -1,4 +1,4 @@
-// 글 색인 제어 + 수정일 판정 — sitemap, 글 상세 메타데이터, 목록 쿼리가 같은 규칙을 쓰도록 한 곳에 둔다.
+// 글 수정일 판정 — sitemap과 글 상세 메타데이터가 같은 규칙을 쓰도록 한 곳에 둔다.
 
 interface PostDates {
   created_at: string;
@@ -19,23 +19,4 @@ export function getPostLastModified(post: PostDates): Date {
   const updated = new Date(updated_at);
   const created = new Date(created_at);
   return updated > created ? updated : created;
-}
-
-// is_indexable 컬럼(supabase/posts-is-indexable.sql)이 false인 글은 noindex + sitemap·목록 제외.
-// 컬럼이 아직 없거나 null이면 색인 대상으로 취급한다.
-export function isPostIndexable(post: { is_indexable?: boolean | null }): boolean {
-  return post.is_indexable !== false;
-}
-
-/**
- * 목록 쿼리(홈 피드·블로그 목록·대시보드)에 is_indexable=true 필터를 건다. 페이지네이션 count가
- * 맞아야 하므로 코드에서 거르지 않고 DB에서 거른다. 컬럼 추가 SQL을 아직 실행하지 않은 상태
- * (PostgREST 42703 "column does not exist")에서는 필터 없이 한 번 더 조회해 목록이 비지 않게 한다.
- */
-export async function queryIndexablePosts<R extends { error: { code?: string } | null }>(
-  build: (filterIndexable: boolean) => PromiseLike<R>,
-): Promise<R> {
-  const result = await build(true);
-  if (result.error?.code === "42703") return build(false);
-  return result;
 }

@@ -4,13 +4,10 @@ import { Link } from "@/i18n/navigation";
 import Sidebar from "@/components/Sidebar";
 import HistoryCard from "@/components/HistoryCard";
 import JsonLd from "@/components/JsonLd";
-import { supabase } from "@/lib/supabase";
-import { queryHistoryByLocale } from "@/lib/history";
+import { getAllHistoryEntries } from "@/lib/history";
 import type { Locale } from "@/i18n/routing";
 import { buildAlternates, buildOpenGraph, buildTwitter, absoluteUrl } from "@/lib/seo";
 import styles from "./page.module.css";
-
-export const revalidate = 60;
 
 export async function generateMetadata({
   params,
@@ -34,37 +31,10 @@ export async function generateMetadata({
 const PAGE_SIZE = 10;
 const PAGE_WINDOW_SIZE = 5;
 
-interface HistoryEntry {
-  id: string;
-  slug: string;
-  title: string;
-  summary: string;
-  work_date: string;
-}
-
-async function getHistoryEntries(page: number, locale: string) {
+function getHistoryEntries(page: number) {
+  const all = getAllHistoryEntries();
   const from = (page - 1) * PAGE_SIZE;
-  const to = from + PAGE_SIZE - 1;
-
-  const result = await queryHistoryByLocale(locale, (filterLocale) => {
-    let query = supabase
-      .from("history_entries")
-      .select("id, slug, title, summary, work_date", { count: "exact" })
-      .eq("published", true);
-    if (filterLocale) query = query.eq("locale", locale);
-    return query.order("work_date", { ascending: false }).range(from, to);
-  });
-
-  // 현재 언어로 작성된 빌드로그가 없음 (locale 컬럼 도입 전 = 전부 한국어)
-  if (!result) return { entries: [] as HistoryEntry[], totalCount: 0 };
-
-  const { data, count, error } = result;
-  if (error) {
-    console.error("Error fetching history entries:", error);
-    return { entries: [] as HistoryEntry[], totalCount: 0 };
-  }
-
-  return { entries: (data || []) as HistoryEntry[], totalCount: count || 0 };
+  return { entries: all.slice(from, from + PAGE_SIZE), totalCount: all.length };
 }
 
 function buildHref(page: number) {
@@ -107,7 +77,7 @@ export default async function HistoryPage({
   const resolvedSearchParams = await searchParams;
   const page = Math.max(1, parseInt(resolvedSearchParams.page || "1", 10) || 1);
 
-  const { entries, totalCount } = await getHistoryEntries(page, locale);
+  const { entries, totalCount } = getHistoryEntries(page);
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
   const dateLocale = locale === "en" ? "en-US" : "ko-KR";
 
@@ -136,7 +106,7 @@ export default async function HistoryPage({
             ) : (
               entries.map((entry) => (
                 <HistoryCard
-                  key={entry.id}
+                  key={entry.slug}
                   slug={entry.slug}
                   title={entry.title}
                   summary={entry.summary}

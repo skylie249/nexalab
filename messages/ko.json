@@ -192,7 +192,7 @@
     "eyebrow": "Privacy Policy",
     "title": "개인정보처리방침",
     "updatedLabel": "최종 개정일",
-    "updatedDate": "2026년 10월 22일",
+    "updatedDate": "2026년 12월 18일",
     "intro": "NexaLab.app(이하 '사이트')은 개발자(이하 '운영자')가 개인적으로 기획·개발·운영하는 블로그 및 무료 유틸리티 서비스입니다. 운영자는 이용자의 개인정보를 소중히 다루며, 이 개인정보처리방침을 통해 어떤 정보를 수집하고 어떻게 이용하는지 투명하게 안내합니다.",
     "section1Title": "1. 수집하는 개인정보 항목",
     "section1AutoTitle": "자동으로 수집되는 정보",
@@ -202,8 +202,6 @@
     "section1CacheTitle": "예외적으로 저장되는 최소한의 정보",
     "section1CacheItem1": "SEO/GEO 체커: 중복 분석을 줄이기 위해 점검한 URL과 점수만 최대 24시간 동안 캐시로 저장하며, 이후 자동 만료됩니다. 개인정보가 포함되지 않은 정보입니다.",
     "section1CacheItem2": "어뷰징 방지: 일부 도구는 과도한 요청을 막기 위해 접속 IP를 최대 24시간 동안 서버 메모리에만 임시로 보관하며, 별도 데이터베이스에 저장하지 않습니다.",
-    "section1AdminTitle": "관리자 계정 정보",
-    "section1AdminBody": "사이트 운영자 본인이 콘텐츠를 관리하기 위한 로그인 계정(이메일, 비밀번호)이 Supabase Auth를 통해 별도로 관리됩니다. 이는 일반 방문자와는 무관한 운영자 전용 정보입니다.",
     "section2Title": "2. 개인정보의 수집 및 이용 목적",
     "section2Item1": "사이트 방문 통계 분석 및 서비스 품질 개선",
     "section2Item2": "광고 게재 및 맞춤형 광고 제공(Google AdSense)",
@@ -235,7 +233,7 @@
   },
   "postDetail": {
     "readTimeSuffix": "{minutes}분 읽기",
-    "viewsSuffix": "{views} Hits",
+    "updatedPrefix": "{date} 수정",
     "relatedPostsTitle": "관련 글 (Related Posts)",
     "tableOfContentsTitle": "목차"
   },

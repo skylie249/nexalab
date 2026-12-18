@@ -1,4 +1,3 @@
-import { readFileSync } from "fs";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 import createNextIntlPlugin from "next-intl/plugin";
@@ -6,34 +5,6 @@ import createNextIntlPlugin from "next-intl/plugin";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
-
-// 자동 생성 글 중복 정리(2026-09-26)로 대표 글에 병합된 뒤 비공개 처리된 글 → 대표 글 301 매핑.
-// 형식: { "<locale>": { "<병합된 글 id>": "<대표 글 id>" } } — 이미 색인·공유된 옛 URL이 404가
-// 되지 않고 검색엔진이 신호를 대표 글로 옮기도록 영구 리다이렉트한다.
-const mergedPostRedirects = JSON.parse(
-  readFileSync(new URL("./src/data/merged-post-redirects.json", import.meta.url), "utf8")
-);
-
-// 공개 글 id → { slug, locale } (redirects()용). next.config는 앱 코드를 import할 수 없어 REST로 직접 조회.
-async function fetchPublishedPostSlugs() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return new Map();
-  try {
-    const res = await fetch(`${url}/rest/v1/posts?select=id,slug,categories(locale)&published=eq.true`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` },
-    });
-    if (!res.ok) return new Map();
-    const rows = await res.json();
-    return new Map(
-      rows
-        .filter((r) => r.slug && r.slug !== r.id)
-        .map((r) => [r.id, { slug: r.slug, locale: r.categories?.locale === "en" ? "en" : "ko" }])
-    );
-  } catch {
-    return new Map();
-  }
-}
 
 // 이 프로젝트가 실제로 로드하는 서드파티 출처만 허용하는 CSP. 사이트 대부분이 정적 생성(SSG)이라
 // nonce 기반 엄격 CSP(Next 공식 가이드가 권장하는 방식)는 전체를 동적 렌더링으로 바꿔야 해서
@@ -54,7 +25,7 @@ const CSP_DIRECTIVES = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' https://fonts.gstatic.com",
-  "connect-src 'self' https://*.supabase.co https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.kakao.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.adtrafficquality.google https://cloudflareinsights.com",
+  "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.kakao.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.adtrafficquality.google https://cloudflareinsights.com",
   "frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://www.google.com https://www.googletagmanager.com https://*.adtrafficquality.google",
   "object-src 'none'",
   "base-uri 'self'",
@@ -72,26 +43,26 @@ const nextConfig = {
   },
   // X-Powered-By: Next.js 헤더 제거 — 프레임워크/버전 정보를 불필요하게 노출하지 않기 위함.
   poweredByHeader: false,
+  // 가이드·개발 기록 마크다운(content/)을 런타임 렌더링(페이지네이션 등)에서도 읽을 수 있게 배포 번들에 포함
+  outputFileTracingIncludes: {
+    "/**": ["./content/**/*.md"],
+  },
   async redirects() {
-    // 글 URL을 /posts/<uuid> → /posts/<slug>로 바꾸면서(2026-09-26) 옛 UUID URL은 slug URL로 301.
-    // 빌드 시점의 공개 글 id→slug 표를 Supabase에서 받아 만든다. 빌드 이후 새로 발행된 글의 UUID URL은
-    // 글 상세 페이지가 permanentRedirect로 처리하고, Supabase에 못 닿으면(env 없는 CI 등) 그쪽이 전부 맡는다.
-    const slugById = await fetchPublishedPostSlugs();
-    const toPostPath = (locale, id) =>
-      `/${locale}/posts/${slugById.has(id) ? encodeURIComponent(slugById.get(id).slug) : id}`;
-
-    const merged = Object.entries(mergedPostRedirects).flatMap(([locale, map]) =>
-      Object.entries(map).map(([from, to]) => ({
-        source: `/${locale}/posts/${from}`,
-        destination: toPostPath(locale, to),
-        statusCode: 301,
-      }))
+    // 옛 글 URL(/posts/*) 제거(2026-12-18). 공개 글 중 가이드로 옮겨진 1편만 새 URL로 301,
+    // 나머지 옛 글은 이미 비공개(404)였다 — 저품질 자동 생성 글이라 404로 두는 게 맞다.
+    const legacyGuide = "/ko/guides/adsense-ops/" + encodeURIComponent(
+      "애드센스-가치가-낮은-콘텐츠-반려-글을-155편에서-34편으로-줄였는데도-왜-부족했을까-0deee647"
     );
-    const uuidToSlug = [...slugById].map(([id, { locale }]) => ({
-      source: `/${locale}/posts/${id}`,
-      destination: toPostPath(locale, id),
-      statusCode: 301,
-    }));
+    const legacyPosts = [
+      { source: "/:locale(ko|en)/posts/19e96856-2ef9-4e67-a858-fd9201ce7a4f", destination: legacyGuide, statusCode: 301 },
+      {
+        source: "/:locale(ko|en)/posts/" + encodeURIComponent(
+          "애드센스-가치가-낮은-콘텐츠-반려-글을-155편에서-34편으로-줄였는데도-왜-부족했을까-0deee647"
+        ),
+        destination: legacyGuide,
+        statusCode: 301,
+      },
+    ];
     // 블로그 목록 페이지(/blog) 삭제(2026-10-07) — 외부 링크·색인된 URL은 홈으로 보냄
     const removedBlog = { source: "/:locale(ko|en)/blog", destination: "/:locale", statusCode: 301 };
     // ai-apps/biz를 About으로 병합(2026-11-26) — 원래 URL은 About으로 301
@@ -110,8 +81,7 @@ const nextConfig = {
       // 보고서 다듬기(report-checker)도 2026-12-11 삭제
       "/ko/tools/report-checker",
     ].map((source) => ({ source, destination: "/ko", statusCode: 301 }));
-    // 위 도구들을 만든 과정을 다룬 빌드로그 4편도 함께 삭제(2026-11-27, history_entries에서 직접 삭제,
-    // 백업은 .content-backup/history-entries-deleted-2026-11-27.json) — 404 대신 홈으로 301
+    // 위 도구들을 만든 과정을 다룬 빌드로그 4편도 함께 삭제(2026-11-27) — 404 대신 홈으로 301
     const removedHistory = [
       "/ko/history/ai-quote-generator-mvp-launch",
       "/ko/history/feature-item-generator-launch",
@@ -125,7 +95,7 @@ const nextConfig = {
       { source: "/en", destination: "/ko", statusCode: 301 },
       { source: "/en/:path*", destination: "/ko/:path*", statusCode: 301 },
     ];
-    return [removedBlog, ...aboutMerge, ...removedTools, ...removedHistory, ...merged, ...uuidToSlug, ...enCatchAll];
+    return [removedBlog, ...aboutMerge, ...removedTools, ...removedHistory, ...legacyPosts, ...enCatchAll];
   },
   async headers() {
     return [

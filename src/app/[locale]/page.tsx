@@ -10,9 +10,6 @@ import type { Locale } from "@/i18n/routing";
 import { buildAlternates, buildOpenGraph, buildTwitter } from "@/lib/seo";
 import styles from "./page.module.css";
 
-// 빌드로그 하이라이트가 새 기록을 반영하도록 60초 ISR
-export const revalidate = 60;
-
 export async function generateMetadata({
   params,
 }: {
@@ -42,10 +39,8 @@ export default async function Home({
   const t = await getTranslations("homeHub");
   const tHeader = await getTranslations("header");
 
-  const [recentBuildLogs, recentGuides] = await Promise.all([
-    getRecentHistoryEntries(locale, 3),
-    getRecentGuides(1),
-  ]);
+  const recentBuildLogs = getRecentHistoryEntries(3);
+  const recentGuides = getRecentGuides(1);
 
   const hubTools: HubToolCardData[] = [
     {

@@ -7,10 +7,11 @@ interface ArticleHeaderProps {
   author: string;
   date: string;
   readTimeMinutes: number;
-  hits: string;
+  /** 작성일과 다를 때만 넘긴다 */
+  updatedDate?: string | null;
 }
 
-export default function ArticleHeader({ category, title, author, date, readTimeMinutes, hits }: ArticleHeaderProps) {
+export default function ArticleHeader({ category, title, author, date, readTimeMinutes, updatedDate }: ArticleHeaderProps) {
   const t = useTranslations("postDetail");
 
   return (
@@ -21,10 +22,14 @@ export default function ArticleHeader({ category, title, author, date, readTimeM
         <span className={styles.author}>👤 {author}</span>
         <span className={styles.divider}>·</span>
         <span className={styles.date}>📅 {date}</span>
+        {updatedDate && (
+          <>
+            <span className={styles.divider}>·</span>
+            <span className={styles.date}>✏️ {t("updatedPrefix", { date: updatedDate })}</span>
+          </>
+        )}
         <span className={styles.divider}>·</span>
         <span className={styles.readTime}>⏱️ {t("readTimeSuffix", { minutes: readTimeMinutes })}</span>
-        <span className={styles.divider}>·</span>
-        <span className={styles.hits}>👁️ {t("viewsSuffix", { views: hits })}</span>
       </div>
     </header>
   );

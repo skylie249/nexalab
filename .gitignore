@@ -3,18 +3,16 @@ node_modules
 .next
 *.tsbuildinfo
 
-# 블로그 홍보 자동화 스크립트의 실행 간 임시 상태(detect-new-posts.ts <-> generate-copy.ts <->
-# save-to-notion.ts 데이터 전달용) — .last-run.json과 달리 커밋 대상이 아님
-scripts/promo-automation/.state/
-
 # 디자인 좌표 참고용으로만 쓰는 다운로드 자산 — 코드에서 로드되지 않음
 reference/
 
 *.md
+# 가이드·개발 기록 원고는 커밋 대상(src/lib/content.ts가 빌드 때 읽음)
+!content/**/*.md
 .vercel
 
 # 자동 생성 글 병합 작업 전 Supabase posts 원본 백업(복구용, 로컬 전용)
 .content-backup/
 
-# 운영자용 글 분류 CSV (npm run posts:audit)
+# 운영자용 글 분류 CSV (예전 posts:audit 결과, 스크립트는 삭제됨)
 posts-audit-*.csv

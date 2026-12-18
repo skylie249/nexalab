@@ -10,8 +10,8 @@ function getTodayInKst(): string {
   return kstNow.toISOString().slice(0, 10);
 }
 
-// 사이트 전체 UV/PV(순방문자/페이지뷰) 집계용 — GA4/GTM과는 별개로, 관리자 화면
-// (/admin/stats)에서 바로 확인할 수 있는 자체 통계를 남긴다. 페이지 이동(최초 진입
+// 사이트 전체 UV/PV(순방문자/페이지뷰) 집계용 — GA4/GTM과는 별개로 Supabase site_stats·
+// site_menu_stats 테이블에 자체 통계를 남긴다(관리자 화면은 2026-12-18 삭제, 대시보드에서 확인). 페이지 이동(최초 진입
 // 포함)마다 PV 1회, 같은 브라우저에서 오늘 처음 방문한 경우에만 UV 1회를 집계한다.
 export default function SiteStatsTracker() {
   const pathname = usePathname();

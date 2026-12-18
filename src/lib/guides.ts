@@ -1,8 +1,8 @@
-import { supabase } from "@/lib/supabase";
-import { getPostLastModified, isPostIndexable } from "@/lib/postIndexing";
+import { loadGuideFiles, type GuideFile } from "@/lib/content";
+import { getPostLastModified } from "@/lib/postIndexing";
 
-// 가이드 카테고리 4개는 CLAUDE.md가 고정한 값 — DB 테이블을 새로 만들지 않고
-// TOOL_BUILD_LOGS(src/lib/history.ts)와 같은 방식으로 코드에 둔다.
+// 가이드 카테고리 4개는 CLAUDE.md가 고정한 값이라 코드에 둔다.
+// 글 자체는 content/guides/<category>/<slug>.md 파일에서 읽는다(src/lib/content.ts).
 export const GUIDE_CATEGORIES = [
   {
     slug: "seo-geo",
@@ -40,105 +40,52 @@ export function getGuideCategoryDescription(slug: string): string {
   return GUIDE_CATEGORIES.find((c) => c.slug === slug)?.description ?? "";
 }
 
-export interface GuideSummary {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: GuideCategorySlug;
-  created_at: string;
-  updated_at: string | null;
-  is_indexable?: boolean | null;
+export type GuideSummary = Omit<GuideFile, "content" | "tags">;
+
+function toSummary(g: GuideFile): GuideSummary {
+  const { id, slug, title, excerpt, category, created_at, updated_at, is_indexable } = g;
+  return { id, slug, title, excerpt, category, created_at, updated_at, is_indexable };
 }
 
-/**
- * category/type 컬럼(supabase/posts-guide-fields.sql) 적용 전에도 배포가 깨지지 않도록,
- * queryIndexablePosts(src/lib/postIndexing.ts)와 같은 PostgREST 42703 폴백 패턴을 쓴다.
- * 컬럼이 없으면 가이드 글이 아직 하나도 없는 것으로 간주해 빈 배열/null을 돌려준다.
- */
-async function queryGuides<T>(
-  build: () => PromiseLike<{ data: T | null; error: { code?: string } | null; count?: number | null }>,
-): Promise<{ data: T | null; count: number | null; missingColumn: boolean }> {
-  const result = await build();
-  if (result.error?.code === "42703") {
-    return { data: null, count: null, missingColumn: true };
+// 카테고리 폴더 이름이 4개 slug 밖이면 빌드를 멈춘다(오타로 글이 사라지는 일 방지).
+function loadGuides(): GuideFile[] {
+  const guides = loadGuideFiles();
+  for (const g of guides) {
+    if (!isGuideCategory(g.category)) throw new Error(`알 수 없는 가이드 카테고리: ${g.category} (${g.slug})`);
   }
-  return { data: result.data, count: result.count ?? null, missingColumn: false };
+  return guides;
 }
 
-const GUIDE_SELECT = "id, slug, title, excerpt, category, created_at, updated_at, is_indexable";
+/** 목록에 보일 가이드(색인 제외 글은 뺌), 최신순. */
+function listedGuides(): GuideFile[] {
+  return loadGuides().filter((g) => g.is_indexable);
+}
 
-export async function getGuidesByCategory(
+export function getGuidesByCategory(
   category: GuideCategorySlug,
   { limit = 10, offset = 0 }: { limit?: number; offset?: number } = {},
-): Promise<{ guides: GuideSummary[]; totalCount: number }> {
-  const result = await queryGuides(() =>
-    supabase
-      .from("posts")
-      .select(GUIDE_SELECT, { count: "exact" })
-      .eq("type", "guide")
-      .eq("category", category)
-      .eq("published", true)
-      .order("created_at", { ascending: false })
-      .range(offset, offset + limit - 1),
-  );
-
-  if (result.missingColumn || !result.data) return { guides: [], totalCount: 0 };
-  return {
-    guides: (result.data as unknown as GuideSummary[]).filter(isPostIndexable),
-    totalCount: result.count ?? 0,
-  };
+): { guides: GuideSummary[]; totalCount: number } {
+  const all = listedGuides().filter((g) => g.category === category);
+  return { guides: all.slice(offset, offset + limit).map(toSummary), totalCount: all.length };
 }
 
-export async function getRecentGuides(limit = 3): Promise<GuideSummary[]> {
-  const result = await queryGuides(() =>
-    supabase
-      .from("posts")
-      .select(GUIDE_SELECT)
-      .eq("type", "guide")
-      .eq("published", true)
-      .order("created_at", { ascending: false })
-      .limit(limit),
-  );
-
-  if (result.missingColumn || !result.data) return [];
-  return (result.data as unknown as GuideSummary[]).filter(isPostIndexable);
+export function getRecentGuides(limit = 3): GuideSummary[] {
+  return listedGuides().slice(0, limit).map(toSummary);
 }
 
-export async function getAllGuideParamsForStaticParams(): Promise<{ category: string; slug: string }[]> {
-  const result = await queryGuides(() =>
-    supabase.from("posts").select("category, slug").eq("type", "guide").eq("published", true),
-  );
-
-  if (result.missingColumn || !result.data) return [];
-  return (result.data as unknown as { category: string; slug: string }[]).filter((row) => row.category);
+/** 상세 페이지용 — 색인 제외 글도 URL로는 열린다(noindex). */
+export function getGuide(category: string, slug: string): GuideFile | null {
+  return loadGuides().find((g) => g.category === category && g.slug === slug) ?? null;
 }
 
-export async function getGuideSitemapEntries(): Promise<
-  { category: string; slug: string; lastModified: Date }[]
-> {
-  const result = await queryGuides(() =>
-    supabase
-      .from("posts")
-      .select("category, slug, created_at, updated_at, is_indexable")
-      .eq("type", "guide")
-      .eq("published", true),
-  );
+export function getAllGuideParamsForStaticParams(): { category: string; slug: string }[] {
+  return loadGuides().map(({ category, slug }) => ({ category, slug }));
+}
 
-  if (result.missingColumn || !result.data) return [];
-  return (
-    result.data as unknown as {
-      category: string | null;
-      slug: string;
-      created_at: string;
-      updated_at: string | null;
-      is_indexable?: boolean | null;
-    }[]
-  )
-    .filter((row) => row.category && isPostIndexable(row))
-    .map((row) => ({
-      category: row.category as string,
-      slug: row.slug,
-      lastModified: getPostLastModified(row),
-    }));
+export function getGuideSitemapEntries(): { category: string; slug: string; lastModified: Date }[] {
+  return listedGuides().map((g) => ({
+    category: g.category,
+    slug: g.slug,
+    lastModified: getPostLastModified(g),
+  }));
 }

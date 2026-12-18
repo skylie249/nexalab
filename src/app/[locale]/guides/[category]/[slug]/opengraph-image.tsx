@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { createClient } from '@supabase/supabase-js';
-import { getGuideCategoryLabel } from '@/lib/guides';
+import { getGuide, getGuideCategoryLabel } from '@/lib/guides';
 import { decodeSlugParam } from '@/lib/postSlug';
 
 export const alt = 'NexaLab 가이드 대표 이미지';
@@ -13,24 +12,8 @@ export const contentType = 'image/png';
 export default async function Image({ params }: { params: Promise<{ category: string; slug: string }> }) {
   const resolvedParams = await params;
 
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder.supabase.co',
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder-key'
-  );
-
-  let postTitle = 'NexaLab 가이드';
-  try {
-    const { data } = await supabase
-      .from('posts')
-      .select('title')
-      .eq('type', 'guide')
-      .eq('category', resolvedParams.category)
-      .eq('slug', decodeSlugParam(resolvedParams.slug))
-      .single();
-    if (data) postTitle = data.title;
-  } catch {
-    // Fall back to defaults above.
-  }
+  const postTitle =
+    getGuide(resolvedParams.category, decodeSlugParam(resolvedParams.slug))?.title ?? 'NexaLab 가이드';
 
   const category = getGuideCategoryLabel(resolvedParams.category);
 

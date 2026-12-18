@@ -9,8 +9,6 @@ import type { Locale } from "@/i18n/routing";
 import { buildAlternates, buildOpenGraph, buildTwitter, absoluteUrl } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const revalidate = 3600;
-
 export async function generateMetadata({
   params,
 }: {
@@ -35,7 +33,7 @@ export default async function GuidesPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   const t = await getTranslations("guides");
 
-  const recentGuides = await getRecentGuides(6);
+  const recentGuides = getRecentGuides(6);
   const dateLocale = "ko-KR";
 
   return (

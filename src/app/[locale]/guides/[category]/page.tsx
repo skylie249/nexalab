@@ -17,8 +17,6 @@ import { buildAlternates, buildOpenGraph, buildTwitter, absoluteUrl } from "@/li
 import styles from "../page.module.css";
 import localStyles from "./page.module.css";
 
-export const revalidate = 3600;
-
 const PAGE_SIZE = 10;
 const PAGE_WINDOW_SIZE = 5;
 
@@ -89,7 +87,7 @@ export default async function GuideCategoryPage({
   const resolvedSearchParams = await searchParams;
   const page = Math.max(1, parseInt(resolvedSearchParams.page || "1", 10) || 1);
 
-  const { guides, totalCount } = await getGuidesByCategory(category, {
+  const { guides, totalCount } = getGuidesByCategory(category, {
     limit: PAGE_SIZE,
     offset: (page - 1) * PAGE_SIZE,
   });

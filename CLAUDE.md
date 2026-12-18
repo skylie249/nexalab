@@ -31,10 +31,12 @@
 
 ## 데이터
 
-- 글은 기존 글 작성 기능(관리자 로그인 + 글 CRUD, Supabase)을 그대로 쓴다.
-- 글 테이블에 `category`(위 slug 중 하나)와 `type`(`guide` | `log`) 필드를 추가한다.
-- 기존 빌드로그(`/history/*`)는 `type = log`로 두고, 메뉴 이름은 '개발 기록'으로 바꾼다.
-- Supabase는 RLS를 켠 상태를 유지한다. 서버 전용 키(service_role)는 클라이언트 번들에 들어가면 안 된다.
+- 관리자 로그인과 글 CRUD는 **삭제했다**(2026-12-18, 계정 탈취·비밀번호 유출 위험 제거). 로그인 화면, 관리자 화면, 글을 쓰는 API를 다시 만들지 않는다.
+- 글은 저장소의 마크다운 파일로 관리하고 git push로 발행한다. 빌드할 때 정적 HTML로 만들어진다.
+  - 가이드: `content/guides/<category>/<slug>.md` (폴더 이름 = category slug)
+  - 개발 기록: `content/logs/<slug>.md` (메뉴 이름은 '개발 기록', URL은 `/ko/history/*`)
+  - frontmatter 형식은 `src/lib/content.ts` 맨 위 주석을 따른다. `draft: true`면 빌드에서 빠진다.
+- Supabase는 진단 도구 캐시와 방문 통계에만 쓴다. RLS를 켠 상태를 유지한다. 서버 전용 키(service_role)는 클라이언트 번들에 들어가면 안 된다.
 
 ## 메뉴·홈
 

@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
-import { updateSession } from "./lib/supabase/middleware";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -41,24 +40,7 @@ function getClientIp(req: NextRequest): string {
   return req.headers.get("x-real-ip") ?? "unknown";
 }
 
-export async function proxy(req: NextRequest) {
-  if (req.nextUrl.pathname.startsWith("/admin")) {
-    const { supabaseResponse, user } = await updateSession(req);
-    const isLoginPage = req.nextUrl.pathname === "/admin/login";
-
-    if (!user && !isLoginPage) {
-      const loginUrl = new URL("/admin/login", req.url);
-      return NextResponse.redirect(loginUrl);
-    }
-
-    if (user && isLoginPage) {
-      const postsUrl = new URL("/admin/posts", req.url);
-      return NextResponse.redirect(postsUrl);
-    }
-
-    return supabaseResponse;
-  }
-
+export function proxy(req: NextRequest) {
   const rule = RATE_LIMITS[req.nextUrl.pathname];
 
   if (rule) {
@@ -93,8 +75,8 @@ export const config = {
     "/api/seo-check/ai-comment",
     "/api/adsense-precheck",
     "/api/security-check",
-    "/admin/:path*",
-    // next-intl: 페이지 경로만 대상 — api, admin, _next, 정적 파일(확장자 포함 경로)은 제외
-    "/((?!api|admin|_next|_vercel|.*\\..*).*)",
+    // next-intl: 페이지 경로만 대상 — api, _next, 정적 파일(확장자 포함 경로)은 제외.
+    // 관리자 화면(/admin)은 2026-12-18 삭제 — 로그인 창구가 없으므로 /admin/*는 404가 된다.
+    "/((?!api|_next|_vercel|.*\\..*).*)",
   ],
 };

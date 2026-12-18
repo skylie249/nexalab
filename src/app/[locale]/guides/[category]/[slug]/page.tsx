@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { cache } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ArticleHeader from "@/components/ArticleHeader";
@@ -12,47 +11,33 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github-dark.css";
-import { supabase } from "@/lib/supabase";
 import type { Locale } from "@/i18n/routing";
 import { NOINDEX_FOLLOW, SITE_NAME, absoluteUrl, buildAlternates } from "@/lib/seo";
-import { getPostLastModified, isPostIndexable } from "@/lib/postIndexing";
+import { getPostLastModified } from "@/lib/postIndexing";
 import { calculateReadTimeMinutes } from "@/lib/readTime";
 import { decodeSlugParam } from "@/lib/postSlug";
 import {
   getAllGuideParamsForStaticParams,
+  getGuide as getGuideFile,
   getGuideCategoryLabel,
   getGuidesByCategory,
   isGuideCategory,
 } from "@/lib/guides";
-import PostViewTracker from "@/components/PostViewTracker";
 import styles from "./page.module.css";
 
-export const revalidate = 60;
+// content/guides의 마크다운 파일로 빌드 때 전부 정적 생성한다. 파일에 없는 slug는 404.
+export const dynamicParams = false;
 
-export async function generateStaticParams() {
-  const params = await getAllGuideParamsForStaticParams();
-  return params.map(({ category, slug }) => ({ category, slug }));
+export function generateStaticParams() {
+  return getAllGuideParamsForStaticParams();
 }
 
-const getGuide = cache(async (category: string, slugParam: string) => {
-  try {
-    const { data } = await supabase
-      .from("posts")
-      .select("*")
-      .eq("type", "guide")
-      .eq("category", category)
-      // 라우트 파라미터가 퍼센트 인코딩된 채로 들어올 수 있어(posts/[slug]의 decodeSlugParam과 동일한
-      // 이유) DB에 저장된(디코딩된) slug 값과 맞추려면 여기서도 디코딩해야 한다.
-      .eq("slug", decodeSlugParam(slugParam))
-      .eq("published", true)
-      .maybeSingle();
-    return data;
-  } catch {
-    return null;
-  }
-});
+// 라우트 파라미터가 퍼센트 인코딩된 채로 들어올 수 있어(한글 slug) 파일의 slug와 맞추려면 디코딩한다.
+function getGuide(category: string, slugParam: string) {
+  return getGuideFile(category, decodeSlugParam(slugParam));
+}
 
-function buildDescription(post: { excerpt?: string; content?: string }): string {
+function buildDescription(post: { excerpt: string; content: string }): string {
   if (post.excerpt) return post.excerpt;
   if (post.content) return post.content.replace(/[#*`>_-]/g, "").slice(0, 150).trim() + "...";
   return "";
@@ -66,14 +51,14 @@ export async function generateMetadata({
   const { locale, category, slug: slugParam } = await params;
   if (!isGuideCategory(category)) return { robots: { index: false, follow: false } };
 
-  const post = await getGuide(category, slugParam);
+  const post = getGuide(category, slugParam);
   if (!post) return { robots: { index: false, follow: false } };
 
-  const slug = post.slug as string;
+  const slug = post.slug;
   const title = `${post.title} - ${SITE_NAME}`;
   const description = buildDescription(post);
   const url = absoluteUrl(`/${locale}/guides/${category}/${slug}`);
-  const indexable = isPostIndexable(post);
+  const indexable = post.is_indexable;
 
   return {
     title,
@@ -90,7 +75,7 @@ export async function generateMetadata({
       publishedTime: post.created_at,
       modifiedTime: getPostLastModified(post).toISOString(),
       authors: ["Kim Ho-gyun"],
-      tags: post.tags || [],
+      tags: post.tags,
     },
     twitter: {
       card: "summary_large_image",
@@ -110,15 +95,15 @@ export default async function GuideDetail({
   setRequestLocale(locale);
   const t = await getTranslations("guides");
 
-  const post = await getGuide(category, slugParam);
+  const post = getGuide(category, slugParam);
   if (!post) notFound();
   if (post.category !== category) notFound();
 
-  const slug = post.slug as string;
+  const slug = post.slug;
   const categoryLabel = getGuideCategoryLabel(category);
   const guideUrl = absoluteUrl(`/${locale}/guides/${category}/${slug}`);
 
-  const { guides: relatedGuides } = await getGuidesByCategory(category, { limit: 4 });
+  const { guides: relatedGuides } = getGuidesByCategory(category, { limit: 4 });
   const otherGuides = relatedGuides.filter((g) => g.slug !== slug).slice(0, 3);
 
   return (
@@ -139,7 +124,7 @@ export default async function GuideDetail({
           },
           mainEntityOfPage: { "@type": "WebPage", "@id": guideUrl },
           articleSection: categoryLabel,
-          keywords: (post.tags || []).join(", "),
+          keywords: post.tags.join(", "),
           inLanguage: "ko-KR",
         }}
       />
@@ -160,10 +145,13 @@ export default async function GuideDetail({
           title={post.title}
           author="Kim Ho-gyun"
           date={new Date(post.created_at).toLocaleDateString("ko-KR")}
-          readTimeMinutes={calculateReadTimeMinutes(post.content || "")}
-          hits={post.views?.toLocaleString() || "0"}
+          updatedDate={
+            getPostLastModified(post).toDateString() !== new Date(post.created_at).toDateString()
+              ? getPostLastModified(post).toLocaleDateString("ko-KR")
+              : null
+          }
+          readTimeMinutes={calculateReadTimeMinutes(post.content)}
         />
-        <PostViewTracker postId={post.id} />
 
         <AdSlot placement="articleTop" className={styles.topAd} />
 
@@ -173,7 +161,7 @@ export default async function GuideDetail({
           </ReactMarkdown>
         </article>
 
-        <TagList tags={post.tags || []} />
+        <TagList tags={post.tags} />
 
         <AdSlot placement="articleBottom" className={styles.multiplexAds} />
 

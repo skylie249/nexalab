@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { cache } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -10,39 +9,17 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github-dark.css";
-import { supabase } from "@/lib/supabase";
+import { getAllHistoryEntries, getHistoryEntry } from "@/lib/history";
 import type { Locale } from "@/i18n/routing";
 import { SITE_NAME, absoluteUrl, buildAlternates } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const revalidate = 60;
+// content/logs의 마크다운 파일로 빌드 때 전부 정적 생성한다. 파일에 없는 slug는 404.
+export const dynamicParams = false;
 
-export async function generateStaticParams() {
-  try {
-    const { data } = await supabase.from("history_entries").select("slug").eq("published", true);
-    // 같은 slug가 언어별로 하나씩 있을 수 있어 중복 제거 (로케일은 상위 [locale]이 채움)
-    return [...new Set((data || []).map((entry) => entry.slug))].map((slug) => ({ slug }));
-  } catch {
-    return [];
-  }
+export function generateStaticParams() {
+  return getAllHistoryEntries().map((entry) => ({ slug: entry.slug }));
 }
-
-// 현재 언어로 작성된 빌드로그만 조회 — 같은 slug의 번역본이 없으면 404 (언어가 섞여 보이지 않게)
-const getHistoryEntry = cache(async (slug: string, locale: string) => {
-  try {
-    const { data } = await supabase
-      .from("history_entries")
-      .select("*")
-      .eq("slug", slug)
-      .eq("locale", locale)
-      .eq("published", true)
-      .maybeSingle();
-    return data;
-  } catch {
-    console.error("Supabase fetch error, using fallback mock data.");
-    return null;
-  }
-});
 
 export async function generateMetadata({
   params,
@@ -50,7 +27,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const entry = await getHistoryEntry(slug, locale);
+  const entry = getHistoryEntry(slug);
 
   if (!entry) {
     return { robots: { index: false, follow: false } };
@@ -93,7 +70,7 @@ export default async function HistoryDetail({
   const t = await getTranslations("history");
   const dateLocale = resolvedParams.locale === "en" ? "en-US" : "ko-KR";
 
-  const entry = await getHistoryEntry(resolvedParams.slug, resolvedParams.locale);
+  const entry = getHistoryEntry(resolvedParams.slug);
 
   if (!entry) {
     notFound();
