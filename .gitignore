@@ -11,8 +11,3 @@ reference/
 !content/**/*.md
 .vercel
 
-# 자동 생성 글 병합 작업 전 Supabase posts 원본 백업(복구용, 로컬 전용)
-.content-backup/
-
-# 운영자용 글 분류 CSV (예전 posts:audit 결과, 스크립트는 삭제됨)
-posts-audit-*.csv
