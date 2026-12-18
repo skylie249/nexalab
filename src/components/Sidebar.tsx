@@ -1,9 +1,8 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import AdSlot from "./AdSlot";
 import styles from "./Sidebar.module.css";
 
-export default function Sidebar({ isPostDetail = false }: { isPostDetail?: boolean }) {
+export default function Sidebar() {
   const t = useTranslations("sidebar");
 
   return (
@@ -24,13 +23,6 @@ export default function Sidebar({ isPostDetail = false }: { isPostDetail?: boole
           <Link href="/contact">Contact</Link>
         </div>
       </div>
-
-      {/* 2. AdSense Display Ad */}
-      {!isPostDetail ? (
-        <AdSlot placement="sidebar" />
-      ) : (
-        <AdSlot placement="sidebarSticky" className={styles.stickyAd} />
-      )}
     </aside>
   );
 }

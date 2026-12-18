@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ArticleHeader from "@/components/ArticleHeader";
-import AdSlot from "@/components/AdSlot";
 import TagList from "@/components/TagList";
 import GuideCard from "@/components/GuideCard";
 import Sidebar from "@/components/Sidebar";
@@ -153,7 +152,6 @@ export default async function GuideDetail({
           readTimeMinutes={calculateReadTimeMinutes(post.content)}
         />
 
-        <AdSlot placement="articleTop" className={styles.topAd} />
 
         <article className={styles.articleContent}>
           <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
@@ -163,7 +161,6 @@ export default async function GuideDetail({
 
         <TagList tags={post.tags} />
 
-        <AdSlot placement="articleBottom" className={styles.multiplexAds} />
 
         {otherGuides.length > 0 && (
           <div>
@@ -185,7 +182,7 @@ export default async function GuideDetail({
       </section>
 
       <div className={styles.sidebarWrapper}>
-        <Sidebar isPostDetail={true} />
+        <Sidebar />
       </div>
     </div>
   );

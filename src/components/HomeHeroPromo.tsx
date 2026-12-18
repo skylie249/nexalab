@@ -7,7 +7,7 @@ interface HomeHeroPromoProps {
   latestGuide: GuideSummary | null;
 }
 
-// 애드센스 재신청 구조 개편(2026-11-26): 홈 상단의 도구 홍보 배너(ToolPromoBanner, 견적서·손익계산기)를
+// 사이트 구조 개편(2026-11-26): 홈 상단의 도구 홍보 배너(ToolPromoBanner, 견적서·손익계산기)를
 // "최신 가이드 글 + 대표 진단 도구"로 교체 — CLAUDE.md "홈 상단에는 견적 배너 대신 최신 가이드 글과
 // 대표 진단 도구를 보여 준다" 요구사항. 카드 레이아웃/반응형 규칙은 ToolPromoBanner와 동일하게 재사용.
 export default function HomeHeroPromo({ latestGuide }: HomeHeroPromoProps) {

@@ -10,23 +10,23 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 // nonce 기반 엄격 CSP(Next 공식 가이드가 권장하는 방식)는 전체를 동적 렌더링으로 바꿔야 해서
 // 채택하지 않음 — 대신 next.config의 고정 헤더 방식(공식 문서의 "Without Nonces" 절)을 사용하고
 // script/style에는 unsafe-inline을 허용한다(하이드레이션 인라인 스크립트, GTM 부트스트랩 스크립트,
-// Google Fonts CSS import 때문에 필요). 배포 후 광고·공유 기능이 CSP로 인해 깨지지 않는지
+// Google Fonts CSS import 때문에 필요). 애드센스 광고 코드와 광고 도메인은 2026-12-18 제거했다.
+// 배포 후 분석·공유 기능이 CSP로 인해 깨지지 않는지
 // 실제 브라우저에서 확인 필요.
 // ⚠️ GTM 마이그레이션(2026-09-16) 이후: GTM 대시보드에서 GA4 외에 다른 태그(예: Google Ads
 // 전환 추적, 다른 마케팅 픽셀)를 추가로 구성하면 그 태그가 쓰는 도메인을 여기 CSP에도
 // 수동으로 추가해야 한다 — GTM 컨테이너 안의 태그 설정은 코드가 아니라 대시보드에만 있어서
 // 이 파일에서 자동으로 알 수 없음.
-// - *.adtrafficquality.google: 애드센스 광고 품질(sodar) 검사 스크립트·요청·프레임
 // - static.cloudflareinsights.com / cloudflareinsights.com: Cloudflare Web Analytics 비콘
 //   (Cloudflare 프록시가 HTML에 자동 삽입 — 코드에 없는 스크립트라 차단 로그로만 드러났음)
 const CSP_DIRECTIVES = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://www.googletagmanager.com https://t1.kakaocdn.net https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://*.adtrafficquality.google https://static.cloudflareinsights.com",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://t1.kakaocdn.net https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https:",
   "font-src 'self' https://fonts.gstatic.com",
-  "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.kakao.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.adtrafficquality.google https://cloudflareinsights.com",
-  "frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://pagead2.googlesyndication.com https://www.google.com https://www.googletagmanager.com https://*.adtrafficquality.google",
+  "connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.kakao.com https://cloudflareinsights.com",
+  "frame-src https://www.googletagmanager.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -48,11 +48,10 @@ const nextConfig = {
     "/**": ["./content/**/*.md"],
   },
   async redirects() {
-    // 옛 글 URL(/posts/*) 제거(2026-12-18). 공개 글 중 가이드로 옮겨진 1편만 새 URL로 301,
+    // 옛 글 URL(/posts/*) 제거(2026-12-18). 공개 글 중 가이드로 옮겨졌던 1편은 애드센스 관련 글이라
+    // 가이드 카테고리 adsense-ops와 함께 삭제(2026-12-18) — 옛 URL은 가이드 목록으로 301.
     // 나머지 옛 글은 이미 비공개(404)였다 — 저품질 자동 생성 글이라 404로 두는 게 맞다.
-    const legacyGuide = "/ko/guides/adsense-ops/" + encodeURIComponent(
-      "애드센스-가치가-낮은-콘텐츠-반려-글을-155편에서-34편으로-줄였는데도-왜-부족했을까-0deee647"
-    );
+    const legacyGuide = "/ko/guides";
     const legacyPosts = [
       { source: "/:locale(ko|en)/posts/19e96856-2ef9-4e67-a858-fd9201ce7a4f", destination: legacyGuide, statusCode: 301 },
       {
@@ -88,6 +87,12 @@ const nextConfig = {
       "/ko/history/multilingual-support-and-profit-calculator-launch",
       "/ko/history/llms-txt-generator-and-dashboard-launch",
     ].map((source) => ({ source, destination: "/ko", statusCode: 301 }));
+    // 애드센스 심사를 진행하지 않기로 하면서(2026-12-18) 애드센스·사이트 운영 카테고리와 관련 개발 기록 삭제
+    const removedAdsense = [
+      { source: "/ko/guides/adsense-ops", destination: "/ko/guides", statusCode: 301 },
+      { source: "/ko/guides/adsense-ops/:slug*", destination: "/ko/guides", statusCode: 301 },
+      { source: "/ko/history/adsense-reapplication-content-and-precheck-tool", destination: "/ko/history", statusCode: 301 },
+    ];
     // 영문판(/en) 제거(2026-11-26) — 같은 경로의 /ko/*로 301. 위 구체적인 규칙들이 먼저 매칭되도록
     // 이 캐치올들은 맨 뒤에 둔다(예: /en/blog는 removedBlog에 먼저 걸려 /ko로 한 번에 감).
     // "/en" 단독 경로는 ":path*"(0개 이상)가 매칭해도 destination이 "/ko/"가 되는 걸 피하려 별도 규칙으로 둠.
@@ -95,7 +100,7 @@ const nextConfig = {
       { source: "/en", destination: "/ko", statusCode: 301 },
       { source: "/en/:path*", destination: "/ko/:path*", statusCode: 301 },
     ];
-    return [removedBlog, ...aboutMerge, ...removedTools, ...removedHistory, ...legacyPosts, ...enCatchAll];
+    return [removedBlog, ...aboutMerge, ...removedTools, ...removedHistory, ...legacyPosts, ...removedAdsense, ...enCatchAll];
   },
   async headers() {
     return [

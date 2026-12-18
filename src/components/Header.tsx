@@ -6,7 +6,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { useTheme } from "./ThemeProvider";
 import styles from "./Header.module.css";
 
-// 애드센스 재신청 구조 개편(2026-11-26): 메인 메뉴를 가이드·진단 도구·개발 기록·About 4개로 고정.
+// 사이트 구조 개편(2026-11-26): 메인 메뉴를 가이드·진단 도구·개발 기록·About 4개로 고정.
 // 견적서/손익계산기/제안서/업무유틸/기능항목생성기는 2026-11-27 전부 삭제(가이드 중심 재편과
 // 무관한 유틸리티라 운영자가 정리 결정) — "기타 도구" 구분선도 함께 제거.
 const DIAGNOSTIC_TOOLS = [

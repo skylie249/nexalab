@@ -1,9 +1,9 @@
 # NexaLab.app
 
-> NexaLab.app is a solo-built website operations and diagnostics knowledge base, run by an independent senior software engineer. It publishes practical guides (SEO/GEO, web security, performance/accessibility, and AdSense/site operations) grounded in real, first-hand incidents, alongside a handful of free URL-based diagnostic tools. Primary audience: employees and solo business owners aged roughly 25–35. Content is in Korean only, served under /ko.
+> NexaLab.app is a solo-built website operations and diagnostics knowledge base, run by an independent senior software engineer. It publishes practical guides (SEO/GEO, web security, performance/accessibility) grounded in real, first-hand incidents, alongside a handful of free URL-based diagnostic tools. Primary audience: employees and solo business owners aged roughly 25–35. Content is in Korean only, served under /ko.
 
 ## Guides
-- [Guides](https://www.nexalab.app/ko/guides): Practical website operations/diagnostics guides across four categories — SEO/GEO, web security, performance/accessibility, and AdSense/site operations — written from real incidents and numbers, not generic advice.
+- [Guides](https://www.nexalab.app/ko/guides): Practical website operations/diagnostics guides across three categories — SEO/GEO, web security, performance/accessibility — written from real incidents and numbers, not generic advice.
 
 ## Free Tools
 - [SEO/GEO/Accessibility Checker](https://www.nexalab.app/ko/tools/seo-geo-checker): Enter a URL to instantly check basic SEO items, AI search engine (GEO) readiness, and web accessibility (WCAG-based static checks: alt text, form labels, heading structure, and more), with a pass/warn/fail checklist and fix hints. Free, no login, results are cached briefly by URL but the source page is never stored.

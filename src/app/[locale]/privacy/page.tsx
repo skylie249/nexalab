@@ -61,7 +61,6 @@ export default async function PrivacyPage({
         <h2>{t("section2Title")}</h2>
         <ul className={styles.list}>
           <li>{t("section2Item1")}</li>
-          <li>{t("section2Item2")}</li>
           <li>{t("section2Item3")}</li>
           <li>{t("section2Item4")}</li>
         </ul>
@@ -77,7 +76,6 @@ export default async function PrivacyPage({
         <p>{t("section4Body")}</p>
         <ul className={styles.list}>
           <li>{t("section4Item1")}</li>
-          <li>{t("section4Item2")}</li>
           <li>{t("section4Item3")}</li>
           <li>{t("section4Item4")}</li>
         </ul>
@@ -86,14 +84,6 @@ export default async function PrivacyPage({
       <section className={`${styles.section} glass`}>
         <h2>{t("section5Title")}</h2>
         <p>{t("section5Body")}</p>
-        <Link
-          href="https://adssettings.google.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.inlineLink}
-        >
-          {t("section5AdChoicesLabel")}
-        </Link>
       </section>
 
       <section className={`${styles.section} glass`}>

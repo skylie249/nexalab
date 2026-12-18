@@ -38,7 +38,6 @@ export const TOOL_BUILD_LOGS = {
   "llms-txt-generator": "llms-txt-generator-and-dashboard-launch",
   // SEO/GEO 체커 자체의 최초 출시 기록은 없고, 접근성 점검이 이 도구에 추가된 기록이 가장 가깝다
   "seo-geo-checker": "accessibility-checker-and-self-audit",
-  "adsense-precheck": "adsense-reapplication-content-and-precheck-tool",
   "security-check": "security-checker-and-tool-hub-restructure",
   "all-in-one": "security-checker-and-tool-hub-restructure",
 } as const;

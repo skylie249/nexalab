@@ -1,7 +1,7 @@
 import { loadGuideFiles, type GuideFile } from "@/lib/content";
 import { getPostLastModified } from "@/lib/postIndexing";
 
-// 가이드 카테고리 4개는 CLAUDE.md가 고정한 값이라 코드에 둔다.
+// 가이드 카테고리 3개는 CLAUDE.md가 고정한 값이라 코드에 둔다.
 // 글 자체는 content/guides/<category>/<slug>.md 파일에서 읽는다(src/lib/content.ts).
 export const GUIDE_CATEGORIES = [
   {
@@ -18,11 +18,6 @@ export const GUIDE_CATEGORIES = [
     slug: "performance-a11y",
     label: "성능·접근성",
     description: "로딩 속도, 접근성(A11y) 기준 같은 사용자 체감 품질을 점검하고 개선하는 글을 모읍니다.",
-  },
-  {
-    slug: "adsense-ops",
-    label: "애드센스·사이트 운영",
-    description: "애드센스 심사 기준, 사이트 운영 중 겪는 실무 이슈와 그 해결 과정을 다룹니다.",
   },
 ] as const;
 
