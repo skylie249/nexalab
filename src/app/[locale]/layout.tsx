@@ -75,6 +75,7 @@ function siteJsonLd(locale: Locale) {
       "@context": "https://schema.org",
       "@type": "Organization",
       name: SITE_NAME,
+      alternateName: ["넥사랩 AI", "Next AI Lab", "NexaLab"],
       url: SITE_URL,
       logo: absoluteUrl("/icon.svg"),
       sameAs: ["https://github.com/skylie249/", "https://www.linkedin.com/in/nexalab0812"],

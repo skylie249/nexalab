@@ -22,10 +22,16 @@ export function isLocaleIndexable(_locale: string): boolean {
   return true;
 }
 
-/** canonical(자기 자신)만 반환 — 다국어가 없어 hreflang alternates는 불필요. */
+/**
+ * canonical(자기 자신) + RSS 피드 링크 — 다국어가 없어 hreflang alternates는 불필요.
+ * Next 메타데이터는 alternates를 통째로 덮어쓰므로 RSS 링크도 여기 넣어야 모든 페이지에 붙는다.
+ */
 export function buildAlternates(locale: Locale, pathname: string) {
   const path = normalizePath(pathname);
-  return { canonical: absoluteUrl(`/${locale}${path}`) };
+  return {
+    canonical: absoluteUrl(`/${locale}${path}`),
+    types: { "application/rss+xml": [{ url: absoluteUrl("/feed.xml"), title: `${SITE_NAME} RSS` }] },
+  };
 }
 
 export function defaultOgImage(locale: Locale) {

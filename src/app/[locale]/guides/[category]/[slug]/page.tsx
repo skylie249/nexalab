@@ -122,6 +122,8 @@ export default async function GuideDetail({
             logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg") },
           },
           mainEntityOfPage: { "@type": "WebPage", "@id": guideUrl },
+          url: guideUrl,
+          image: [`${guideUrl}/opengraph-image`],
           articleSection: categoryLabel,
           keywords: post.tags.join(", "),
           inLanguage: "ko-KR",

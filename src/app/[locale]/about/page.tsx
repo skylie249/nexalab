@@ -115,6 +115,7 @@ export default async function AboutPage({
           })}
         </h1>
         <p className={styles.subtitle}>{t("subtitle")}</p>
+        <p className={styles.subtitle}>{t("nameStory")}</p>
       </header>
 
       <section className={`${styles.profileCard} glass`}>

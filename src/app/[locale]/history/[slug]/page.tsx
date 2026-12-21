@@ -94,6 +94,8 @@ export default async function HistoryDetail({
             logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg") },
           },
           mainEntityOfPage: { "@type": "WebPage", "@id": entryUrl },
+          url: entryUrl,
+          image: [absoluteUrl(`/${resolvedParams.locale}/opengraph-image`)],
           inLanguage: resolvedParams.locale === "ko" ? "ko-KR" : "en-US",
         }}
       />

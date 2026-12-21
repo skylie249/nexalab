@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "NexaLab.app - Tech & Business Lab",
-    "description": "AI로 일 줄이는 법을 무료로 확인해보세요. SEO·보안·애드센스 점검 같은 사이트 진단 도구를 지금 바로 써보고, AI 앱을 만드는 과정을 기록한 빌드 로그도 함께 확인해보세요."
+    "title": "넥사랩 AI(NexaLab) | Next AI Lab의 무료 사이트 진단 도구",
+    "description": "SEO·GEO, 웹 보안, 성능·접근성을 직접 겪은 사례와 수치로 정리한 웹사이트 운영 실무 가이드. URL만 넣으면 바로 쓰는 무료 SEO·GEO·보안 진단 도구도 함께 제공합니다."
   },
   "header": {
     "navGuides": "가이드",
@@ -103,6 +103,7 @@
     "whatCardTitle": "🧪 무엇을 하나요?",
     "whatCardBody": "직접 운영하는 사이트에서 겪은 문제를 <strong>실무 가이드</strong>로 정리하고, 같은 점검을 누구나 해볼 수 있도록 <strong>무료 진단 도구</strong>로 만듭니다.",
     "stackCardTitle": "⚙️ 주로 쓰는 기술",
+    "nameStory": "NexaLab(넥사랩 AI)은 Next + AI + Lab을 합친 이름으로, '다음 세대의 AI 실험실(Next AI Lab)'이라는 뜻입니다.",
     "storyTitle": "이 사이트를 시작한 이유",
     "storyBody": "사이트를 직접 만들어 운영해 보니 막히는 지점은 대개 코드가 아니라 운영이었습니다. 검색에 잡히지 않는 페이지, 빠진 보안 헤더, 느린 첫 화면 같은 문제는 검색해 봐도 일반론만 나오고, 실제로 무엇을 확인하고 어떻게 고쳤는지는 찾기 어려웠습니다. 그래서 nexalab.app을 운영하며 겪은 문제를 진단 결과와 수치, 실패한 시도까지 그대로 기록하기로 했습니다. 정답을 단정하기보다 무엇을 왜 선택했고 결과가 어땠는지를 남기는 것이 다른 운영자에게 더 쓸모 있다고 믿기 때문입니다.",
     "coverageTitle": "무엇을 다루나요?",

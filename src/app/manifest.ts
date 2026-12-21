@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE_NAME,
     short_name: "NexaLab",
-    description: "시니어 개발자의 AI 애플리케이션 빌드 로그 및 기술 실험실",
+    description: "웹사이트 운영·진단 실무 가이드와 무료 SEO·GEO·보안 진단 도구",
     start_url: "/dashboard",
     display: "standalone",
     background_color: "#f8fafc",
